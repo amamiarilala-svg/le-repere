@@ -207,7 +207,8 @@ def main():
   <section class="autres" aria-labelledby="autres-titre">
     <h2 id="autres-titre">Vous êtes en série D ?</h2>
     <div class="annees">
-        <a class="annee" href="/bac-d/sujet-type-maths/"><b>Bac D</b><span>Un sujet type gratuit, avec corrigé</span></a>
+        <a class="annee" href="/bac-d/"><b>Bac D</b><span>Sujets 2019–2023 corrigés</span></a>
+        <a class="annee" href="/bac-d/sujet-type-maths/"><b>Sujet type D</b><span>Gratuit, avec corrigé</span></a>
         <a class="annee" href="/terminale-d/"><b>Terminale D</b><span>Le livre · précommande</span></a>
     </div>
   </section>

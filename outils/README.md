@@ -138,3 +138,15 @@ après l'ajout d'une session, d'une page `bac-s/AAAA/` ou d'un corrigé.
 ```bash
 python outils/page_bac_s_hub.py
 ```
+
+## Pages Bac D 2019–2023 (`bac-d/AAAA/`) et page des sujets (`bac-d/index.html`)
+
+Sources dans le dépôt du livre : `Livre_bac_S/terminale-d/annales/bac_d_AAAA.tex` (sujet officiel
+transcrit depuis EDUCMAD) et `corrige_d_AAAA.tex` (corrigé rédigé pour Le Repère, vérifié par
+`terminale-d/verifications/verif_bac_d_2019_2023.py`). Même format que les annales du Bac S.
+
+```bash
+MSYS_NO_PATHCONV=1 python outils/page_bac_d.py 2019 2020 2021 2022 2023
+python outils/page_bac_d_hub.py
+git checkout -- assets/katex/LICENSE
+```
