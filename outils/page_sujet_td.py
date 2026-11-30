@@ -98,7 +98,7 @@ def main():
     autres = [
         '<a class="annee" href="/terminale-d/"><b>Terminale D</b><span>Le livre · précommande</span></a>',
         '<a class="annee" href="/terminale-d/#apercu"><b>Feuilleter</b><span>14 pages du livre</span></a>',
-        '<a class="annee" href="/bac-s/2026/"><b>Bac S 2026</b><span>Sujet et corrigé en ligne</span></a>',
+        '<a class="annee" href="/bac-d/"><b>Bac D</b><span>Sujets 2019–2023 corrigés</span></a>',
     ]
     v = {
         "SUJET": injecter(sujet.html),
