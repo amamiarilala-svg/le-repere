@@ -139,10 +139,10 @@ def feuilleter():
 
 
 DESC = (f"Manuel de maths Terminale D (programme malgache) : cours, {NEXO} exercices corrigés, "
-        f"{NBAC} sujets types et 10 sujets complets du Bac D. Précommande : 45 000 Ar.")
+        f"{NBAC} sujets types et 10 sujets complets du Bac D. Précommande : 45 000 Ar, livraison gratuite à Antananarivo.")
 OG_DESC = (f"Le Repère · Mathématiques Terminale D : l'essentiel du cours et la préparation au Bac série D. "
            f"{PAGES_LIVRE} pages, 11 chapitres, {NEXO} exercices tous corrigés, {NBAC} sujets types « Vers le Bac » "
-           f"et 10 sujets complets au format officiel. Conforme au programme officiel malgache. Précommande : 45 000 Ar.")
+           f"et 10 sujets complets au format officiel. Conforme au programme officiel malgache. Précommande : 45 000 Ar, livraison gratuite à Antananarivo.")
 
 page = f'''<!doctype html>
 <html lang="fr">
@@ -233,6 +233,7 @@ page = f'''<!doctype html>
           <a class="btn btn-a" href="#commander">Précommander · {PRIX_TXT}&nbsp;Ar</a>
           <a class="btn btn-b" href="#apercu">Feuilleter des pages</a>
         </div>
+        <p class="ship">Livraison gratuite à Antananarivo</p>
         <p class="ship">Conforme au programme officiel malgache</p>
       </div>
       <div class="cover">
@@ -314,7 +315,7 @@ page = f'''<!doctype html>
     <div class="head">
       <p class="label">Précommander</p>
       <h2>Précommander le livre de maths Terminale D</h2>
-      <p>Le livre est en précommande : réservez votre exemplaire par WhatsApp ou par téléphone, il vous sera remis dès sa sortie d'impression.</p>
+      <p>Le livre est en précommande : réservez votre exemplaire par WhatsApp ou par téléphone, il vous sera livré dès sa sortie d'impression. La livraison est gratuite à Antananarivo.</p>
     </div>
     <div class="order-grid">
       <div class="ticket">
@@ -322,6 +323,7 @@ page = f'''<!doctype html>
         <p class="price">{PRIX_TXT}<small>Ar</small></p>
         <p class="ticket-sub">{PAGES_LIVRE} pages : cours, {NEXO} exercices corrigés, {NBAC} sujets types et 10 sujets complets.</p>
         <ul>
+          <li><span><b>Livraison gratuite</b> à Antananarivo</span></li>
           <li><span><b>Précommande</b> : réservation par WhatsApp ou par appel</span></li>
           <li><span>Tous les exercices corrigés en fin de livre</span></li>
           <li><span>Conforme au programme officiel malgache</span></li>
@@ -335,7 +337,7 @@ page = f'''<!doctype html>
           <a class="btn" href="tel:+261348606886">Appeler</a>
           <button class="btn" type="button" id="copy-phone">Copier le numéro</button>
         </div>
-        <p class="hint">Précisez votre nom, le nombre d'exemplaires et votre quartier.</p>
+        <p class="hint">Précisez votre nom, le nombre d'exemplaires et votre quartier de livraison.</p>
       </div>
     </div>
     <div class="collection">
@@ -367,7 +369,7 @@ page = f'''<!doctype html>
 <footer class="foot">
   <div class="wrap">
     <span>© 2026 Mamiarilala Razafimahefa · Le Repère, Mathématiques Terminale D</span>
-    <span>Précommandes : 034 86 068 86 (WhatsApp ou appel)</span>
+    <span>Précommandes : 034 86 068 86 (WhatsApp ou appel) · Livraison gratuite à Antananarivo</span>
   </div>
 </footer>
 
