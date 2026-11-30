@@ -57,12 +57,14 @@ def fiche(annee):
     liens = [f'<a href="/sujets/{pdf.name}" download>Sujet PDF · {pages_pdf(pdf)} pages · {pb.taille_ko(pdf)}</a>']
     en_ligne = (SITE / "bac-s" / str(annee) / "index.html").exists()
     if en_ligne:
-        liens.insert(0, f'<a class="fort" href="/bac-s/{annee}/">Sujet et corrigé en ligne →</a>')
+        complet = annee in pb.CORRIGES_PUBLIES
+        texte = "Sujet et corrigé en ligne →" if complet else "Sujet en ligne, corrigé de l'exercice 1 →"
+        liens.insert(0, f'<a class="fort" href="/bac-s/{annee}/">{texte}</a>')
     corrige = SITE / "sujets" / f"bac-s-{annee}-mathematiques-corrige.pdf"
     if corrige.exists():
         liens.append(f'<a href="/sujets/{corrige.name}" download>Corrigé PDF · {pb.taille_ko(corrige)}</a>')
     else:
-        liens.append('<span class="livre-seul">Corrigé détaillé dans le livre</span>')
+        liens.append('<span class="livre-seul">Corrigé complet dans le livre</span>')
     items = "".join(f"<li><b>{p}</b><span>{t}</span></li>" for p, t in zip(PARTIES, themes))
     titre = f'<a href="/bac-s/{annee}/">Bac S {annee}</a>' if en_ligne else f"Bac S {annee}"
     return f'''      <article class="session" id="bac-{annee}">
@@ -106,8 +108,8 @@ def main():
     pied = re.search(r'<footer class="foot">.*?</footer>', corps, re.S).group(0)
 
     zip_ = SITE / "sujets" / "bac-s-2021-2026-mathematiques.zip"
-    desc = ("Les sujets de maths du Bac S Madagascar de 2021 à 2026 : thèmes de chaque partie, barème, "
-            "PDF à télécharger et corrigé 2026 en ligne. Gratuit.")
+    desc = ("Les sujets de maths du Bac S Madagascar de 2021 à 2026 en ligne et en PDF : thèmes, barème, "
+            "corrigés en ligne. Gratuit.")
     assert len(desc) <= 155, len(desc)
     parts = ", ".join(
         f'{{ "@type": "LearningResource", "name": "Sujet de mathématiques du Bac S {a}", '
@@ -166,7 +168,7 @@ def main():
       <nav class="ariane" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <span aria-current="page">Sujets du Bac S</span></nav>
       <p class="eyebrow">BACCALAURÉAT SÉRIE S · MADAGASCAR</p>
       <h1>Sujets de maths du Bac S, 2021 à 2026</h1>
-      <p class="lead">Les six derniers sujets officiels de mathématiques du Baccalauréat Série S, transcrits en entier : à télécharger gratuitement, avec le thème de chaque partie. Le sujet 2026 est aussi corrigé en ligne, question par question.</p>
+      <p class="lead">Les six derniers sujets officiels de mathématiques du Baccalauréat Série S, transcrits en entier : à télécharger gratuitement, avec le thème de chaque partie. Chaque sujet se lit aussi en ligne : celui de 2026 avec son corrigé complet, les autres avec le corrigé de l'exercice 1.</p>
       <ul class="faits">
         <li>Durée <b>4 heures</b></li>
         <li>Coefficient <b>6</b></li>
@@ -199,7 +201,7 @@ def main():
     <div class="sessions">
 {chr(10).join(fiche(a) for a in sorted(SESSIONS, reverse=True))}
     </div>
-    <p class="zip-ligne">Énoncés officiels transcrits, au format du livre (A5). Le corrigé de 2026 est offert ; ceux de 2021 à 2025 sont dans le livre <em>Le Repère</em>.</p>
+    <p class="zip-ligne">Énoncés officiels transcrits, au format du livre (A5). Le corrigé de 2026 est offert en entier ; pour 2021 à 2025, l'exercice 1 est corrigé en ligne et le corrigé complet est dans le livre <em>Le Repère</em>.</p>
   </section>
 
   {livre}

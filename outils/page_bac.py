@@ -24,7 +24,9 @@ SITE = Path(__file__).resolve().parent.parent
 OUTILS = SITE / "outils"
 LIVRE = Path(os.environ.get("LIVRE_BAC_S", "C:/Users/MAMIARILALA/Desktop/Livre_bac_S"))
 ANNEES = range(2021, 2027)
-CORRIGES_PUBLIES = {2026}  # les autres corrigés restent réservés au livre
+CORRIGES_PUBLIES = {2026}  # corrigé complet en ligne
+# Corrigé de l'exercice 1 seulement en ligne (choix de l'auteur, 2026-11-30) ; la suite reste dans le livre.
+CORRIGES_EXTRAIT = {2021, 2022, 2023, 2024, 2025}
 PRIX = "55&#8239;000&nbsp;Ar"  # à garder identique à index.html
 # Lien de commande (3 boutons par page). Le message pré-rempli cite la page, pour savoir d'où vient
 # chaque commande reçue sur WhatsApp.
@@ -86,6 +88,7 @@ def remplacer_commande(s, nom, fabrique):
 def texte_en_ligne(s):
     s = remplacer_commande(s, "textbf", lambda c: f"<strong>{c}</strong>")
     s = remplacer_commande(s, "emph", lambda c: f"<em>{c}</em>")
+    s = remplacer_commande(s, "textit", lambda c: f"<em>{c}</em>")
     s = remplacer_commande(s, "fbox", lambda c: f'<span class="encadre">{c}</span>')
     s = remplacer_commande(s, "bareme", lambda c: f'<span class="bareme">{c}</span>')
     return s
@@ -116,7 +119,9 @@ class Document:
                       r"\\renewcommand\{\\arraystretch\}\{[^}]*\}",
                       r"\\(sujetbac|corrige)header\{[^}]*\}"):
             s = re.sub(bruit, "", s)
-        s = re.sub(r"\\hfill\s*\(([^()]*pts?)\)", r'<span class="pts">\1</span>', s)
+        s = re.sub(r"\\q?quad\b", "&emsp;", s)  # espacement entre deux calculs, hors formule
+        # barème en fin de ligne : (0,5 pt), (0,25 pt + 0,5 pt), (0,25 pt × 2)…
+        s = re.sub(r"\\hfill\s*\(([^()]*?pts?\b[^()]*)\)", r'<span class="pts">\1</span>', s)
         s = texte_en_ligne(s)
         s = s.replace("~", "&nbsp;")
         return self.structurer(s)
@@ -265,6 +270,56 @@ def taille_ko(chemin):
     return f"{round(chemin.stat().st_size / 1024)}&nbsp;Ko"
 
 
+def textes(annee, extrait, pdf_sujet, pdf_corrige):
+    """Textes qui changent selon que le corrigé est complet (2026) ou réduit à l'exercice 1."""
+    dl_sujet = f'<a href="/sujets/{pdf_sujet.name}" download>le sujet ({taille_ko(pdf_sujet)})</a>'
+    if not extrait:
+        return {
+            "TITLE": f"Bac S {annee} maths Madagascar : sujet et corrigé gratuit | Le Repère",
+            "DESCRIPTION": f"Sujet officiel de maths du Bac S {annee} (Madagascar) en entier, et son corrigé détaillé "
+                           "question par question avec le barème. Gratuit, sans inscription.",
+            "OG_TITLE": f"Bac S {annee} maths Madagascar : sujet et corrigé",
+            "OG_DESC": f"Le sujet officiel de mathématiques du Bac Série S {annee} en entier, et son corrigé détaillé "
+                       "question par question avec le barème. Gratuit, sans inscription.",
+            "LIBELLE": "sujet et corrigé",
+            "LD_DESC": f"Sujet officiel de mathématiques du Baccalauréat Série S, session {annee} (Madagascar), transcrit "
+                       "en entier, avec un corrigé détaillé question par question et le barème officiel.",
+            "H1": f"Bac S {annee} : sujet et corrigé de mathématiques",
+            "LEAD": f"Le sujet officiel de la session {annee}, transcrit en entier, puis corrigé question par question "
+                    "avec les points du barème. Gratuit et sans inscription.",
+            "CTA_CORRIGE": "Voir le corrigé",
+            "DL": f'En PDF : {dl_sujet} · <a href="/sujets/{pdf_corrige.name}" download>le corrigé ({taille_ko(pdf_corrige)})</a>',
+            "PUB": "Les sujets <strong>2021 à 2025</strong> sont corrigés de la même façon dans le livre <em>Le Repère</em>, "
+                   "avec 22 sujets types pour s'entraîner.",
+            "H2_CORRIGE": f"Corrigé détaillé du Bac S {annee}",
+            "NOTE_CORRIGE": "Rédigé comme une copie d'examen. Entre crochets, les points du barème officiel.",
+            "SUITE_CORRIGE": "",
+        }
+    return {
+        "TITLE": f"Sujet Bac S {annee} maths Madagascar, corrigé ex. 1 | Le Repère",
+        "DESCRIPTION": f"Sujet officiel de maths du Bac S {annee} (Madagascar) en entier, avec le corrigé détaillé de "
+                       "l'exercice 1 et le barème. Gratuit, sans inscription.",
+        "OG_TITLE": f"Bac S {annee} maths Madagascar : sujet complet et corrigé de l'exercice 1",
+        "OG_DESC": f"Le sujet officiel de mathématiques du Bac Série S {annee} en entier, et le corrigé détaillé de "
+                   "l'exercice 1 avec le barème. Gratuit, sans inscription.",
+        "LIBELLE": "sujet et corrigé de l'exercice 1",
+        "LD_DESC": f"Sujet officiel de mathématiques du Baccalauréat Série S, session {annee} (Madagascar), transcrit "
+                   "en entier, avec le corrigé détaillé de l'exercice 1 et le barème officiel.",
+        "H1": f"Bac S {annee} : sujet de mathématiques et corrigé",
+        "LEAD": f"Le sujet officiel de la session {annee}, transcrit en entier, et le corrigé détaillé de "
+                "l'exercice 1 avec les points du barème. Gratuit et sans inscription.",
+        "CTA_CORRIGE": "Corrigé de l'exercice 1",
+        "DL": f"En PDF : {dl_sujet}",
+        "PUB": f"Le corrigé complet du Bac S {annee}, exercice 2 et problèmes compris, est dans le livre "
+               "<em>Le Repère</em>, avec les sujets 2021 à 2026 et 22 sujets types.",
+        "H2_CORRIGE": f"Corrigé de l'exercice 1 du Bac S {annee}",
+        "NOTE_CORRIGE": "Rédigé comme une copie d'examen. Entre crochets, les points du barème officiel.",
+        "SUITE_CORRIGE": ('    <aside class="pub" aria-label="Suite du corrigé"><p><strong>La suite du corrigé</strong> '
+                          "(exercice 2, problème 1 et problème 2) est rédigée de la même façon dans le livre "
+                          "<em>Le Repère, Terminale S</em>.</p></aside>"),
+    }
+
+
 def main():
     annee = int(sys.argv[1])
     dossier = SITE / "bac-s" / str(annee)
@@ -274,9 +329,13 @@ def main():
     sujet = Document((annales / f"bac_{annee}.tex").read_text(encoding="utf-8"), "sujet", annee,
                      formules, figures)
     corrige = None
-    if annee in CORRIGES_PUBLIES:
-        corrige = Document((annales / f"corrige_{annee}.tex").read_text(encoding="utf-8"), "corrige",
-                           annee, formules, figures)
+    extrait = annee in CORRIGES_EXTRAIT
+    if annee in CORRIGES_PUBLIES or extrait:
+        source = (annales / f"corrige_{annee}.tex").read_text(encoding="utf-8")
+        if extrait:  # du début jusqu'à la deuxième partie (exercice 2) exclue
+            debuts = [m.start() for m in re.finditer(r"^\\(exercice|probleme)\{", source, flags=re.M)]
+            source = source[:debuts[1]]
+        corrige = Document(source, "corrige", annee, formules, figures)
 
     rendus = rendre_formules(formules)
     images = rendre_figures(figures, annee, dossier)
@@ -302,8 +361,9 @@ def main():
     for a in ANNEES:
         if a == annee:
             continue
-        if (SITE / "bac-s" / str(a) / "index.html").exists():
-            autres.append(f'<a class="annee" href="/bac-s/{a}/"><b>{a}</b><span>Sujet en ligne</span></a>')
+        if (SITE / "bac-s" / str(a) / "index.html").exists() or a in CORRIGES_EXTRAIT | CORRIGES_PUBLIES:
+            etiquette = "Sujet et corrigé" if a in CORRIGES_PUBLIES else "Sujet en ligne"
+            autres.append(f'<a class="annee" href="/bac-s/{a}/"><b>{a}</b><span>{etiquette}</span></a>')
         else:
             pdf = SITE / "sujets" / f"bac-s-{a}-mathematiques.pdf"
             autres.append(f'<a class="annee" href="/sujets/{pdf.name}" download><b>{a}</b>'
@@ -320,15 +380,12 @@ def main():
         "BAREME": bareme,
         "PRIX": PRIX,
         "WHATSAPP": WHATSAPP.format(annee=annee),
-        "PDF_SUJET": pdf_sujet.name,
-        "PDF_SUJET_KO": taille_ko(pdf_sujet),
-        "PDF_CORRIGE": pdf_corrige.name if corrige else "",
-        "PDF_CORRIGE_KO": taille_ko(pdf_corrige) if corrige else "",
         "AUTRES_ANNEES": "\n        ".join(autres),
     }
+    v.update(textes(annee, extrait, pdf_sujet, pdf_corrige))
     modele = (OUTILS / "modele_page_bac.html").read_text(encoding="utf-8")
     if not corrige:
-        sys.exit("Page sans corrigé : modèle à prévoir (seul le corrigé 2026 est publié).")
+        sys.exit("Page sans corrigé : ajouter l'année à CORRIGES_PUBLIES ou CORRIGES_EXTRAIT.")
     page = re.sub(r"\{\{(\w+)\}\}", lambda m: v[m.group(1)], modele)
     (dossier / "index.html").write_text(page, encoding="utf-8", newline="\n")
     print(f"bac-s/{annee}/index.html : {len(page) // 1024} Ko, {len(formules)} formules, "
