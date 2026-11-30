@@ -1,0 +1,51 @@
+% =====================================================================
+%  Image de partage de la page /terminale-d/ (assets/terminale-d/og.jpg,
+%  1200 x 630). Charte « Noir sur blanc » du livre de Terminale D.
+%  Compiler DEUX fois avec pdflatex (aucune police à copier), puis
+%    pdftoppm -r 72 -png -singlefile og-terminale-d.pdf og
+%  et convertir og.png en JPEG (qualité 85). La couverture vient du dépôt
+%  du livre : Livre_bac_S/terminale-d/couverture/couverture-ecran.pdf
+%  (la compiler d'abord : les PDF ne sont pas versionnés).
+% =====================================================================
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[paperwidth=1200bp, paperheight=630bp, margin=0pt]{geometry}
+\usepackage{libertinus}
+\usepackage[scale=0.88]{plex-sans}
+\usepackage[letterspace=120]{microtype}
+\usepackage{graphicx}
+\usepackage{tikz}
+\pagestyle{empty}
+
+\newcommand\livre{C:/Users/MAMIARILALA/Desktop/Livre_bac_S/terminale-d}
+\newcommand\taille[1]{\fontsize{#1bp}{#1bp}\selectfont}
+\newcommand\sansb{\sffamily\bfseries}
+
+\begin{document}
+\noindent\begin{tikzpicture}[remember picture, overlay, x=1bp, y=-1bp,
+	shift={(current page.north west)}, txt/.style={inner sep=0pt, outer sep=0pt, anchor=base west}]
+	\fill[black] (-2,-2) rectangle (1202,632);
+	% Logo de la collection (carré, coin de repère, point à l'origine)
+	\begin{scope}[shift={(80,70)}]
+		\draw[white, line width=2.2bp] (0,0) rectangle (56,56);
+		\draw[white, line width=7.5bp, line join=miter] (18,12) -- (18,40) -- (46,40);
+		\fill[black!35] (18,40) circle[radius=5.6];
+	\end{scope}
+	\node[txt, white] at (152,118) {\sansb\taille{40}Le Repère};
+	\node[txt, black!35] at (80,178) {\sansb\taille{22}\textls[250]{MATHÉMATIQUES}};
+	\node[txt, white] at (76,282) {\sansb\taille{92}Terminale D};
+	\node[txt, white] at (80,338) {\rmfamily\itshape\taille{34}L'essentiel du cours et la préparation au Bac};
+	\draw[white, opacity=.4, line width=1.5bp] (80,380) -- (640,380);
+	\node[txt, white] at (78,462) {\sansb\taille{62}45\,000 Ar};
+	\node[txt, black!35] at (360,462) {\sansb\taille{26}\textls[150]{PRÉCOMMANDE}};
+	\node[txt, white] at (80,530) {\sffamily\taille{26}Conforme au programme officiel · 034 86 068 86};
+
+	% Couverture, légèrement inclinée, sur une ombre grise
+	\begin{scope}[shift={(950,315)}, rotate=-2.5]
+		\fill[black!35] (-154,-225) rectangle (186,257);
+		\fill[white] (-170,-241.2) rectangle (170,241.2);% le PDF n'a pas de fond
+		\node[inner sep=0pt] at (0,0) {\includegraphics[width=340bp]{\livre/couverture/couverture-ecran.pdf}};
+	\end{scope}
+\end{tikzpicture}
+\end{document}

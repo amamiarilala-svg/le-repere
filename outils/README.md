@@ -97,3 +97,21 @@ rm -rf build-og
 
 Deux passes sont nécessaires (dessin en surimpression). Après publication, repasser
 l'adresse dans le débogueur de partage de Facebook pour rafraîchir l'aperçu.
+
+## Page du livre Terminale D (`terminale-d/`)
+
+La page est générée par `outils/page_terminale_d.py` (ne pas l'éditer à la main) :
+styles repris de `index.html`, données lues dans `Livre_bac_S/terminale-d`
+(compiler le livre avant : le script lit `main.toc`). Prix, statut
+(précommande) et pages à feuilleter sont des constantes en tête du script.
+
+```bash
+python outils/page_terminale_d.py
+```
+
+Images (`assets/terminale-d/`) :
+- `couverture.jpg` / `.webp` : `couverture/couverture-ecran.pdf` du livre rendu à
+  300 dpi, puis LANCZOS 700×994 (JPEG q84, WebP q80) ;
+- `pages/page-N.jpg` : `pdftoppm -r 110 -f N -l N -singlefile -png main.pdf`, puis
+  JPEG q72 (N = folio = page physique dans ce livre) ;
+- `og.jpg` : `outils/og-terminale-d.tex` (pdflatex, deux passes ; voir l'en-tête).

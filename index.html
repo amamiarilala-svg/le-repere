@@ -373,6 +373,8 @@ a.year:hover { border-color: var(--ink); transform: translateY(-2px); }
 .serie span { font-size: .8125rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
 .serie.on { border: 2px solid var(--ink); background: var(--accent); color: var(--on-accent); }
 .serie.on b { color: var(--on-accent); }
+a.serie { text-decoration: none; border-style: solid; transition: border-color .15s, background .15s; }
+a.serie:hover, a.serie:focus-visible { border-color: var(--accent-ink); background: var(--accent-wash); }
 
 /* ── Auteur ──────────────────────────────── */
 .author { background: var(--band-deep); }
@@ -961,7 +963,7 @@ footer.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-betwe
       <div class="series">
         <div class="serie on"><b>Terminale S</b><span>Disponible</span></div>
         <div class="serie"><b>Terminale C</b><span>Prochainement</span></div>
-        <div class="serie"><b>Terminale D</b><span>Prochainement</span></div>
+        <a class="serie serie-lien" href="terminale-d/"><b>Terminale D</b><span>Précommande →</span></a>
         <div class="serie"><b>Terminale OSE</b><span>Prochainement</span></div>
       </div>
     </div>
