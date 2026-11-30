@@ -115,3 +115,15 @@ Images (`assets/terminale-d/`) :
 - `pages/page-N.jpg` : `pdftoppm -r 110 -f N -l N -singlefile -png main.pdf`, puis
   JPEG q72 (N = folio = page physique dans ce livre) ;
 - `og.jpg` : `outils/og-terminale-d.tex` (pdflatex, deux passes ; voir l'en-tête).
+
+## Page gratuite « Sujet type Bac D » (`bac-d/sujet-type-maths/`)
+
+Générée par `outils/page_sujet_td.py` (modèle `outils/modele_page_sujet_td.html`) à partir du
+livre Terminale D : sujet type n° 8 + corrigés modèles des exercices 1 et 2 (choix de l'auteur ;
+le problème n'est pas corrigé dans le livre). Réutilise `page_bac.py` (KaTeX, figures en SVG) et
+écrit aussi `sujets/bac-d-sujet-type-maths.pdf`. Mêmes prérequis que les pages Bac S.
+
+```bash
+MSYS_NO_PATHCONV=1 python outils/page_sujet_td.py
+git checkout -- assets/katex/LICENSE   # recopiée à l'identique, seules les fins de ligne changent
+```

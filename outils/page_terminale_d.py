@@ -115,7 +115,7 @@ def sommaire():
         out.append("    </section>")
     out.append(f'''    <section class="partie">
       <header class="partie-h"><span class="partie-num">Partie IV</span><h3>Préparation au Bac</h3><span class="partie-p">p.&nbsp;{p_sujets}</span></header>
-      <a class="chap chap-link" href="#apercu"><span class="chap-n">◆</span><span class="chap-t">Sujets types du Baccalauréat</span><span class="chap-p">p.&nbsp;{p_sujets}</span><span class="chap-s">10 sujets complets au format officiel, dont 5 de niveau renforcé</span></a>
+      <a class="chap chap-link" href="../bac-d/sujet-type-maths/"><span class="chap-n">◆</span><span class="chap-t">Sujets types du Baccalauréat</span><span class="chap-p">p.&nbsp;{p_sujets}</span><span class="chap-s">10 sujets complets au format officiel, dont 5 de niveau renforcé · le n° 8 est en ligne gratuitement</span></a>
       <a class="chap chap-link" href="#apercu"><span class="chap-n">◆</span><span class="chap-t">Corrigés des exercices</span><span class="chap-p">p.&nbsp;{p_corr}</span><span class="chap-s">les {NEXO} exercices corrigés, et un corrigé modèle par type d'exercice du Bac</span></a>
     </section>''')
     return "\n".join(out)
@@ -249,6 +249,7 @@ page = f'''<!doctype html>
         </div>
         <p class="ship">Livraison gratuite à Antananarivo</p>
         <p class="ship">Conforme au programme officiel malgache</p>
+        <p class="ship ship-dl"><a href="../bac-d/sujet-type-maths/">Un sujet type du Bac D gratuit, avec son corrigé</a></p>
       </div>
       <div class="cover">
         <picture><source srcset="../assets/terminale-d/couverture.webp" type="image/webp"><img src="../assets/terminale-d/couverture.jpg" alt="Couverture du livre Le Repère, Mathématiques Terminale D, par Mamiarilala Razafimahefa" width="641" height="910" fetchpriority="high"></picture>
