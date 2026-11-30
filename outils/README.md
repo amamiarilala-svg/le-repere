@@ -127,3 +127,14 @@ le problème n'est pas corrigé dans le livre). Réutilise `page_bac.py` (KaTeX,
 MSYS_NO_PATHCONV=1 python outils/page_sujet_td.py
 git checkout -- assets/katex/LICENSE   # recopiée à l'identique, seules les fins de ligne changent
 ```
+
+## Page des sujets du Bac S (`bac-s/index.html`)
+
+Générée par `outils/page_bac_s_hub.py` (en-tête, styles et pied repris de
+`modele_page_bac.html`). Le thème de chaque partie est résumé à la main dans la constante
+`SESSIONS` ; les tailles et nombres de pages des PDF sont lus à la génération. À relancer
+après l'ajout d'une session, d'une page `bac-s/AAAA/` ou d'un corrigé.
+
+```bash
+python outils/page_bac_s_hub.py
+```
