@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Livre de maths Terminale D (Bac D Madagascar) – Le Repère</title>
-<meta name="description" content="Manuel de maths Terminale D (programme malgache) : cours, 141 exercices corrigés, 110 sujets types et 10 sujets complets du Bac D. Précommande : 45 000 Ar, livraison gratuite à Antananarivo.">
+<meta name="description" content="Manuel de maths Terminale D (Bac D Madagascar) : cours, 141 exercices corrigés, 110 sujets types, 10 sujets complets. 45 000 Ar en précommande.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Le Repère">
@@ -27,6 +27,13 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Le Repère", "item": "https://lerepere-mada.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Terminale D", "item": "https://lerepere-mada.com/terminale-d/" }
+      ]
+    },
+    {
       "@type": "Person",
       "@id": "https://lerepere-mada.com/#auteur",
       "name": "Mamiarilala Razafimahefa",
@@ -40,6 +47,7 @@
       "image": "https://lerepere-mada.com/assets/terminale-d/couverture.jpg",
       "url": "https://lerepere-mada.com/terminale-d/",
       "inLanguage": "fr",
+      "isPartOf": { "@id": "https://lerepere-mada.com/#site" },
       "numberOfPages": 242,
       "educationalLevel": "Terminale D",
       "about": "Mathématiques, Baccalauréat Série D (Madagascar)",
@@ -51,6 +59,11 @@
         "priceCurrency": "MGA",
         "availability": "https://schema.org/PreOrder",
         "url": "https://lerepere-mada.com/terminale-d/#commander",
+        "shippingDetails": {
+          "@type": "OfferShippingDetails",
+          "shippingRate": { "@type": "MonetaryAmount", "value": "0", "currency": "MGA" },
+          "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "MG", "addressRegion": "Antananarivo" }
+        },
         "seller": { "@id": "https://lerepere-mada.com/#auteur" }
       }
     }
@@ -378,6 +391,7 @@ a.serie:hover, a.serie:focus-visible { border-color: var(--accent-ink); backgrou
 .author .quote { font-family: var(--f-display); font-size: clamp(1.25rem, 2.4vw, 1.625rem); line-height: 1.45; margin: 0; color: var(--band-ink); }
 .author .quote + p { color: var(--band-ink-2); margin: 20px 0 0; font-size: .9375rem; }
 footer.foot { background: var(--band-deep); color: var(--band-ink-2); border-top: 1px solid rgba(255,255,255,.08); font-size: .875rem; }
+footer.foot a { color: var(--band-ink); text-underline-offset: 3px; }
 footer.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; padding-block: 22px; }
 </style>
 </head>

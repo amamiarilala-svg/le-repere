@@ -138,8 +138,9 @@ def feuilleter():
     return "\n".join(out)
 
 
-DESC = (f"Manuel de maths Terminale D (programme malgache) : cours, {NEXO} exercices corrigés, "
-        f"{NBAC} sujets types et 10 sujets complets du Bac D. Précommande : 45 000 Ar, livraison gratuite à Antananarivo.")
+DESC = (f"Manuel de maths Terminale D (Bac D Madagascar) : cours, {NEXO} exercices corrigés, "
+        f"{NBAC} sujets types, 10 sujets complets. 45 000 Ar en précommande.")
+assert len(DESC) <= 155, len(DESC)
 OG_DESC = (f"Le Repère · Mathématiques Terminale D : l'essentiel du cours et la préparation au Bac série D. "
            f"{PAGES_LIVRE} pages, 11 chapitres, {NEXO} exercices tous corrigés, {NBAC} sujets types « Vers le Bac » "
            f"et 10 sujets complets au format officiel. Conforme au programme officiel malgache. Précommande : 45 000 Ar, livraison gratuite à Antananarivo.")
@@ -173,6 +174,13 @@ page = f'''<!doctype html>
   "@context": "https://schema.org",
   "@graph": [
     {{
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {{ "@type": "ListItem", "position": 1, "name": "Le Repère", "item": "https://lerepere-mada.com/" }},
+        {{ "@type": "ListItem", "position": 2, "name": "Terminale D", "item": "{URL}" }}
+      ]
+    }},
+    {{
       "@type": "Person",
       "@id": "https://lerepere-mada.com/#auteur",
       "name": "Mamiarilala Razafimahefa",
@@ -186,6 +194,7 @@ page = f'''<!doctype html>
       "image": "https://lerepere-mada.com/assets/terminale-d/couverture.jpg",
       "url": "{URL}",
       "inLanguage": "fr",
+      "isPartOf": {{ "@id": "https://lerepere-mada.com/#site" }},
       "numberOfPages": {PAGES_LIVRE},
       "educationalLevel": "Terminale D",
       "about": "Mathématiques, Baccalauréat Série D (Madagascar)",
@@ -197,6 +206,11 @@ page = f'''<!doctype html>
         "priceCurrency": "MGA",
         "availability": "https://schema.org/PreOrder",
         "url": "{URL}#commander",
+        "shippingDetails": {{
+          "@type": "OfferShippingDetails",
+          "shippingRate": {{ "@type": "MonetaryAmount", "value": "0", "currency": "MGA" }},
+          "shippingDestination": {{ "@type": "DefinedRegion", "addressCountry": "MG", "addressRegion": "Antananarivo" }}
+        }},
         "seller": {{ "@id": "https://lerepere-mada.com/#auteur" }}
       }}
     }}
