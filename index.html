@@ -31,7 +31,8 @@
       "@id": "https://lerepere-mada.com/#site",
       "url": "https://lerepere-mada.com/",
       "name": "Le Repère",
-      "inLanguage": "fr"
+      "inLanguage": "fr",
+      "publisher": { "@id": "https://lerepere-mada.com/#auteur" }
     },
     {
       "@type": "Person",
@@ -58,8 +59,24 @@
         "priceCurrency": "MGA",
         "availability": "https://schema.org/InStock",
         "url": "https://lerepere-mada.com/#commander",
+        "shippingDetails": {
+          "@type": "OfferShippingDetails",
+          "shippingRate": { "@type": "MonetaryAmount", "value": "0", "currency": "MGA" },
+          "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "MG", "addressRegion": "Antananarivo" }
+        },
         "seller": { "@id": "https://lerepere-mada.com/#auteur" }
       }
+    }
+,
+    {
+      "@type": "Book",
+      "@id": "https://lerepere-mada.com/terminale-d/#livre",
+      "name": "Le Repère · Mathématiques Terminale D",
+      "url": "https://lerepere-mada.com/terminale-d/",
+      "image": "https://lerepere-mada.com/assets/terminale-d/couverture.jpg",
+      "inLanguage": "fr",
+      "educationalLevel": "Terminale D",
+      "author": { "@id": "https://lerepere-mada.com/#auteur" }
     }
   ]
 }
@@ -385,6 +402,7 @@ a.serie:hover, a.serie:focus-visible { border-color: var(--accent-ink); backgrou
 .author .quote { font-family: var(--f-display); font-size: clamp(1.25rem, 2.4vw, 1.625rem); line-height: 1.45; margin: 0; color: var(--band-ink); }
 .author .quote + p { color: var(--band-ink-2); margin: 20px 0 0; font-size: .9375rem; }
 footer.foot { background: var(--band-deep); color: var(--band-ink-2); border-top: 1px solid rgba(255,255,255,.08); font-size: .875rem; }
+footer.foot a { color: var(--band-ink); text-underline-offset: 3px; }
 footer.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; padding-block: 22px; }
 </style>
 </head>
@@ -420,6 +438,7 @@ footer.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-betwe
         </div>
         <p class="ship">Livraison gratuite à Antananarivo</p>
         <p class="ship ship-dl"><a href="#bac">Sujets du Bac 2021 à 2026 et corrigé 2026 à télécharger</a></p>
+        <p class="ship ship-dl"><a href="terminale-d/">Nouveau : Le Repère Terminale D, en précommande</a></p>
       </div>
       <div class="cover">
         <picture><source srcset="assets/couverture.webp" type="image/webp"><img src="assets/couverture.jpg" alt="Couverture du livre Le Repère, Mathématiques Terminale S, par Mamiarilala Razafimahefa" width="641" height="910" fetchpriority="high"></picture>
@@ -986,7 +1005,7 @@ footer.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-betwe
 
 <footer class="foot">
   <div class="wrap">
-    <span>© 2026 Mamiarilala Razafimahefa · Le Repère, Mathématiques Terminale S</span>
+    <span>© 2026 Mamiarilala Razafimahefa · Le Repère, Mathématiques Terminale S · <a href="terminale-d/">Terminale D</a></span>
     <span>Commandes : 034 86 068 86 (WhatsApp ou appel) · Livraison gratuite à Antananarivo</span>
   </div>
 </footer>
